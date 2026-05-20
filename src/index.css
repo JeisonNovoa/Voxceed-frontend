@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface-900 text-white font-sans antialiased;
+    /* Glow ambiental sutil en el fondo — profundidad dark premium */
+    background-image:
+      radial-gradient(60rem 60rem at 80% -10%, rgba(90, 106, 255, 0.08), transparent 60%),
+      radial-gradient(50rem 50rem at -10% 100%, rgba(34, 211, 238, 0.06), transparent 55%);
+    background-attachment: fixed;
+  }
+
+  /* Foco accesible y consistente en toda la app */
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary-500/70 ring-offset-2 ring-offset-surface-900;
+  }
+
+  /* Scrollbar discreta acorde al tema */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2a3045 transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: #2a3045;
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: #3a4160;
+    background-clip: content-box;
+  }
+}
+
+@layer components {
+  /* Tarjeta con efecto cristal (glassmorphism) reutilizable */
+  .glass {
+    @apply bg-surface-800/70 backdrop-blur-xl border border-white/5;
+  }
+
+  /* Texto con degradado de marca */
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary-300 via-primary-400 to-accent-400 bg-clip-text text-transparent;
+  }
+
+  /* Skeleton shimmer para estados de carga */
+  .skeleton {
+    @apply bg-surface-800 rounded-lg relative overflow-hidden;
+    background-image: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.06) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 200% 100%;
+    @apply animate-shimmer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
